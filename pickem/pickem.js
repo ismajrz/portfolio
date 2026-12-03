@@ -361,7 +361,7 @@
     var gauge = document.getElementById("pk-coin");
     gauge.textContent = "";
     gauge.appendChild(ring(coin, pct(coin)));
-    document.getElementById("pk-coin-odds").textContent = "cuota " + odds(coin);
+    document.getElementById("pk-coin-odds").textContent = "de sacarla";
     document.getElementById("pk-exp").textContent = exp.toFixed(1).replace(".", ",");
     var hist = document.getElementById("pk-hist");
     hist.textContent = "";
@@ -400,7 +400,7 @@
         side.appendChild(el("strong", null, name(x[0])));
         if (picks[x[0]]) side.appendChild(el("span", "tm-tag", KIND[picks[x[0]].kind]));
         side.appendChild(el("span", "vs-pct", pct(x[1])));
-        side.appendChild(el("span", "vs-odd", odds(x[1])));
+        side.appendChild(el("span", "vs-odd", "gana"));
         row.appendChild(side);
         if (!i) row.appendChild(el("span", "vs-x", "VS"));
       });
@@ -414,7 +414,8 @@
       bar.appendChild(fa);
       bar.appendChild(fb);
       card.appendChild(bar);
-      var note = wantA === undefined ? "no te afecta" : wantA === null ? "⚠ fallas uno sí o sí" : "👉 " + name(wantA ? m.a : m.b);
+      var good = wantA === undefined || wantA === null ? null : wantA ? pA : 1 - pA;
+      var note = wantA === undefined ? "no te afecta" : wantA === null ? "⚠ fallas uno sí o sí" : "te conviene que gane " + name(wantA ? m.a : m.b) + " · " + pct(good);
       card.appendChild(el("p", "vs-note", note));
       next.appendChild(card);
     });
@@ -433,7 +434,10 @@
         nm.appendChild(el("strong", null, name(t)));
         nm.appendChild(el("span", "tm-tag", KIND[kind]));
         head.appendChild(nm);
-        head.appendChild(el("span", "pc-st", p.st === "hit" ? "✓" : p.st === "miss" ? "✕" : pct(prob)));
+        var stBox = el("div", "pc-stb");
+        stBox.appendChild(el("span", "pc-st", p.st === "hit" ? "✓" : p.st === "miss" ? "✕" : pct(prob)));
+        stBox.appendChild(el("span", "pc-sl", p.st === "hit" ? "acertado" : p.st === "miss" ? "fallado" : "de acertar"));
+        head.appendChild(stBox);
         card.appendChild(head);
         card.appendChild(streak(seq[t] || []));
         var bar = el("div", "pc-bar");
