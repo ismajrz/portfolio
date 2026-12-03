@@ -226,10 +226,6 @@
     return Math.round(x * 100) + "%";
   }
 
-  function odds(p) {
-    return p <= 0 ? "–" : (1 / p).toFixed(2);
-  }
-
   var PALETTE = ["#e5484d", "#f76b15", "#ffc53d", "#46a758", "#12a594", "#0090ff", "#3e63dd", "#8e4ec6", "#d6409f", "#a18072", "#ad7f58", "#29a383", "#6e56cf", "#e54666", "#978365", "#5b5bd6"];
   var color = {};
 
@@ -240,7 +236,31 @@
     return (parts.length > 1 ? parts[0][0] + parts[1][0] : n.slice(0, 2)).toUpperCase();
   }
 
+  var LOGO = {
+    FURIA: "furia", MOUZ: "mouz", Spirit: "spirit", Vitality: "vitality", Falcons: "falcons",
+    Aurora: "aurora", BETBOOM: "betboom", "Natus Vincere": "navi", Nemiga: "nemiga", FUT: "fut",
+    G2: "g2", Legacy: "legacy", "1win": "1win", "Ninjas in Pyjamas": "nip", Astralis: "astralis",
+    "100 Thieves": "100t"
+  };
+
   function badge(t, big) {
+    var cls = big ? " bdg-big" : "";
+    if (LOGO[t]) {
+      var w = el("span", "logo" + cls);
+      var img = document.createElement("img");
+      img.src = "/pickem/logos/" + LOGO[t] + ".svg";
+      img.alt = "";
+      img.loading = "lazy";
+      img.onerror = function () {
+        w.replaceWith(fallback(t, big));
+      };
+      w.appendChild(img);
+      return w;
+    }
+    return fallback(t, big);
+  }
+
+  function fallback(t, big) {
     var b = el("span", "bdg" + (big ? " bdg-big" : ""), initials(t));
     b.style.setProperty("--c", color[t] || "#555");
     b.setAttribute("aria-hidden", "true");
