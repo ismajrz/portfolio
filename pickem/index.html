@@ -3,62 +3,64 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>pick'em · isma</title>
-  <meta name="description" content="mi pick'em del pgl major singapore 2026 y cómo va.">
-  <meta name="theme-color" content="#0a0a0a">
+  <title>pick'em · pgl major singapore 2026</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0b0d">
   <meta name="color-scheme" content="dark">
-  <link rel="canonical" href="https://ismajrz.dev/pickem/">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%233fb950'/%3E%3Cpath d='M10 16.5l4 4 8-9' stroke='%230b0b0d' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500&display=swap">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/pickem/pickem.css">
 </head>
-<body data-page="pickem">
-  <a class="skip" href="#contenido" data-i18n="skip">saltar al contenido</a>
-  <div class="hub">
+<body>
+  <div class="wrap">
     <header>
-      <a class="back" href="/" data-i18n="backHome">volver al inicio</a>
-      <h1>pick'em</h1>
-      <div class="lang" role="group" aria-label="idioma" data-i18n-aria="langLabel">
-        <svg class="lang-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.4 2.6 3.6 5.7 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.7-3.6-9S9.6 5.6 12 3z"/></svg>
-        <button type="button" data-set-lang="es" aria-pressed="true">es</button>
-        <button type="button" data-set-lang="en" aria-pressed="false">en</button>
-      </div>
-      <p class="bio"><span id="pk-event">pgl major singapore 2026</span></p>
+      <p class="kicker" id="pk-event">pgl major singapore 2026</p>
+      <h1>mi pick'em</h1>
     </header>
 
-    <main id="contenido" tabindex="-1">
+    <main>
       <section class="pk-score" aria-live="polite">
-        <div class="pk-big"><span id="pk-hits">–</span><small>/10</small></div>
+        <p id="pk-headline" class="pk-headline"></p>
+        <ol class="pk-dots" id="pk-dots" aria-hidden="true"></ol>
         <p id="pk-summary" class="pk-line"></p>
         <p id="pk-updated" class="pk-meta"></p>
       </section>
 
-      <section aria-labelledby="pk-t30">
-        <h2 id="pk-t30">3-0</h2>
+      <section>
+        <h2 data-pk="nextTitle">próximos partidos</h2>
+        <ul class="pk-next" id="pk-next"></ul>
+      </section>
+
+      <section>
+        <h2>3-0</h2>
+        <p class="pk-help" data-pk="help30"></p>
         <ul class="pk-list" id="pk-threeZero"></ul>
       </section>
 
-      <section aria-labelledby="pk-tadv">
-        <h2 id="pk-tadv">3-1 · 3-2</h2>
+      <section>
+        <h2>3-1 · 3-2</h2>
+        <p class="pk-help" data-pk="helpAdv"></p>
         <ul class="pk-list" id="pk-advance"></ul>
       </section>
 
-      <section aria-labelledby="pk-t03">
-        <h2 id="pk-t03">0-3</h2>
+      <section>
+        <h2>0-3</h2>
+        <p class="pk-help" data-pk="help03"></p>
         <ul class="pk-list" id="pk-zeroThree"></ul>
       </section>
 
-      <section aria-labelledby="pk-tmatches">
-        <h2 id="pk-tmatches" data-pk="matches">partidos</h2>
-        <div id="pk-rounds"></div>
+      <section>
+        <details class="pk-all">
+          <summary data-pk="allMatches">ver todos los resultados</summary>
+          <div id="pk-rounds"></div>
+        </details>
       </section>
 
-      <p class="pk-meta pk-source"><a id="pk-source" href="https://www.hltv.org/events/8302/pgl-major-singapore-2026" target="_blank" rel="noopener">hltv ↗</a></p>
+      <p class="pk-meta pk-source"><a href="https://www.hltv.org/events/8302/pgl-major-singapore-2026" target="_blank" rel="noopener" data-pk="source">resultados de hltv ↗</a></p>
     </main>
   </div>
-  <script src="/main.js"></script>
   <script src="/pickem/pickem.js"></script>
 </body>
 </html>
