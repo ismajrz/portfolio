@@ -11,34 +11,29 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
-  <link rel="stylesheet" href="/pickem/pickem.css?v=10">
+  <link rel="stylesheet" href="/pickem/pickem.css?v=12">
 </head>
 <body>
   <div class="wrap">
-    <header class="hero">
-      <div class="hero-l">
+    <header class="top">
+      <div class="top-l">
         <p class="kicker" id="pk-event">pgl major singapore 2026</p>
         <h1 id="pk-headline">mi pick'em</h1>
-        <ol class="pk-dots" id="pk-dots" aria-hidden="true"></ol>
-        <p id="pk-summary" class="counts"></p>
-        <p id="pk-updated" class="meta"></p>
       </div>
-      <div class="hero-r">
-        <div class="gauge">
-          <div id="pk-coin"></div>
+      <ol class="pk-dots" id="pk-dots" aria-hidden="true"></ol>
+      <div class="top-r">
+        <div id="pk-coin"></div>
+        <div>
           <p class="g-k">moneda</p>
-          <p class="g-s" id="pk-coin-odds"></p>
-        </div>
-        <div class="mini">
-          <p class="mini-v" id="pk-exp">–</p>
-          <p class="g-k">aciertos de media</p>
+          <p class="g-s"><span id="pk-exp">–</span> aciertos de media</p>
         </div>
       </div>
     </header>
 
-    <section class="panel">
-      <h2>¿cuántos aciertos sacarás?</h2>
-      <ol class="hist" id="pk-hist"></ol>
+    <section>
+      <div class="bracket-scroll">
+        <div class="bracket" id="pk-bracket"></div>
+      </div>
     </section>
 
     <section>
@@ -51,34 +46,8 @@
       <ul class="pc-grid" id="pk-picks"></ul>
     </section>
 
-    <section>
-      <h2>bracket</h2>
-      <div class="bracket-scroll">
-        <div class="bracket" id="pk-bracket"></div>
-      </div>
-    </section>
-
-    <section>
-      <h2>cómo acabará cada equipo</h2>
-      <ul class="legend">
-        <li><i class="lg s30"></i>3-0</li>
-        <li><i class="lg sadv"></i>3-1 / 3-2</li>
-        <li><i class="lg sout"></i>1-3 / 2-3</li>
-        <li><i class="lg s03"></i>0-3</li>
-      </ul>
-      <div class="table-scroll">
-        <table class="teams">
-          <thead>
-            <tr><th>equipo</th><th>racha</th><th>final más probable</th><th>pasa</th></tr>
-          </thead>
-          <tbody id="pk-teams"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <p class="note">los % son una estimación propia (ranking hltv + cómo van en el major, 20.000 simulaciones), no vienen de casas de apuestas</p>
-    <p class="meta source"><a href="https://www.hltv.org/events/8302/pgl-major-singapore-2026" target="_blank" rel="noopener">resultados de hltv ↗</a></p>
+    <p class="note"><span id="pk-updated"></span> · los % son una estimación propia · <a href="https://www.hltv.org/events/8302/pgl-major-singapore-2026" target="_blank" rel="noopener">hltv ↗</a></p>
   </div>
-  <script src="/pickem/pickem.js?v=10"></script>
+  <script src="/pickem/pickem.js?v=12"></script>
 </body>
 </html>

@@ -359,13 +359,6 @@
     dots.forEach(function (d, i) {
       ol.appendChild(el("li", "pk-dot pk-dot-" + d + (i === 4 ? " pk-goal" : ""), d === "hit" ? "✓" : d === "miss" ? "✕" : ""));
     });
-    document.getElementById("pk-summary").innerHTML = "";
-    [["hit", "✓", count.hit], ["live", "●", count.live], ["miss", "✕", count.miss]].forEach(function (x) {
-      var sp = el("span", "cnt cnt-" + x[0]);
-      sp.appendChild(el("b", null, String(x[2])));
-      sp.appendChild(document.createTextNode(" " + x[1]));
-      document.getElementById("pk-summary").appendChild(sp);
-    });
     var d = new Date(data.updated);
     document.getElementById("pk-updated").textContent =
       "actualizado " + d.toLocaleString("es-ES", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
@@ -381,21 +374,8 @@
     var gauge = document.getElementById("pk-coin");
     gauge.textContent = "";
     gauge.appendChild(ring(coin, pct(coin)));
-    document.getElementById("pk-coin-odds").textContent = "de sacarla";
+    document.getElementById("pk-coin").title = "probabilidad de sacar 5 o más aciertos";
     document.getElementById("pk-exp").textContent = exp.toFixed(1).replace(".", ",");
-    var hist = document.getElementById("pk-hist");
-    hist.textContent = "";
-    var top = Math.max.apply(null, mc.hist);
-    mc.hist.forEach(function (x, i) {
-      var li = el("li", "hb" + (i >= 5 ? " hb-ok" : ""));
-      li.title = i + " aciertos: " + pct(x);
-      li.appendChild(el("span", "hb-v", x >= 0.005 ? pct(x) : ""));
-      var b = el("span", "hb-b");
-      b.style.height = (top ? Math.max(2, (x / top) * 100) : 0) + "%";
-      li.appendChild(b);
-      li.appendChild(el("span", "hb-k", String(i)));
-      hist.appendChild(li);
-    });
 
     // próximos partidos
     var next = document.getElementById("pk-next");
@@ -420,7 +400,6 @@
         side.appendChild(el("strong", null, name(x[0])));
         if (picks[x[0]]) side.appendChild(el("span", "tm-tag", KIND[picks[x[0]].kind]));
         side.appendChild(el("span", "vs-pct", pct(x[1])));
-        side.appendChild(el("span", "vs-odd", "gana"));
         row.appendChild(side);
         if (!i) row.appendChild(el("span", "vs-x", "VS"));
       });
@@ -435,7 +414,7 @@
       bar.appendChild(fb);
       card.appendChild(bar);
       var good = wantA === undefined || wantA === null ? null : wantA ? pA : 1 - pA;
-      var note = wantA === undefined ? "no te afecta" : wantA === null ? "⚠ fallas uno sí o sí" : "te conviene que gane " + name(wantA ? m.a : m.b) + " · " + pct(good);
+      var note = wantA === undefined ? "no te afecta" : wantA === null ? "fallas uno sí o sí" : "vas con " + name(wantA ? m.a : m.b);
       card.appendChild(el("p", "vs-note", note));
       next.appendChild(card);
     });
@@ -460,12 +439,7 @@
         head.appendChild(stBox);
         card.appendChild(head);
         card.appendChild(streak(seq[t] || []));
-        var bar = el("div", "pc-bar");
-        var f = el("span");
-        f.style.width = (prob * 100).toFixed(1) + "%";
-        bar.appendChild(f);
-        card.appendChild(bar);
-        card.appendChild(el("p", "pc-r", reason(kind, p.st, p.r)));
+        card.title = reason(kind, p.st, p.r);
         grid.appendChild(card);
       });
     });
@@ -523,36 +497,13 @@
       br.appendChild(c);
     });
 
-    // tabla de equipos
-    var tb = document.getElementById("pk-teams");
-    tb.textContent = "";
-    Object.keys(rec)
-      .sort(function (a, b) {
-        return mc.final[b].q - mc.final[a].q;
-      })
-      .forEach(function (t) {
-        var f = mc.final[t];
-        var tr = el("tr");
-        var td = el("td");
-        td.appendChild(teamChip(t, picks));
-        tr.appendChild(td);
-        var tdS = el("td");
-        tdS.appendChild(streak(seq[t] || []));
-        tr.appendChild(tdS);
-        var tdB = el("td", "stack-td");
-        var stack = el("div", "stack");
-        [["s30", f.z30], ["sadv", f.adv], ["sout", f.out], ["s03", f.z03]].forEach(function (x) {
-          var seg = el("span", x[0]);
-          seg.style.width = (x[1] * 100).toFixed(1) + "%";
-          seg.title = pct(x[1]);
-          if (x[1] >= 0.1) seg.textContent = pct(x[1]);
-          stack.appendChild(seg);
-        });
-        tdB.appendChild(stack);
-        tr.appendChild(tdB);
-        tr.appendChild(el("td", "num strong", pct(f.q)));
-        tb.appendChild(tr);
-      });
+    // en móvil, mueve el bracket a la ronda que se está jugando
+    var nextBox = br.querySelector(".mt-next");
+    var sc = br.parentNode;
+    if (nextBox && sc.scrollWidth > sc.clientWidth) {
+      var col = nextBox.closest(".col");
+      sc.scrollLeft = Math.max(0, col.offsetLeft - 12);
+    }
   }
 
   fetch("/pickem/data.json", { cache: "no-store" })
