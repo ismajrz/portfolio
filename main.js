@@ -3,6 +3,9 @@
     es: {
       title: "isma · @ismajrz",
       title404: "404 · isma",
+      titlePickem: "pick'em · isma",
+      nowPickT: "pick'em del major",
+      nowPickD: "mis pronósticos del pgl major singapore y cómo van.",
       description: "isma (@ismajrz). apps, bots y webs. estudiando dam.",
       skip: "saltar al contenido",
       photoAlt: "avatar de isma",
@@ -67,6 +70,9 @@
     en: {
       title: "isma · @ismajrz",
       title404: "404 · isma",
+      titlePickem: "pick'em · isma",
+      nowPickT: "major pick'em",
+      nowPickD: "my pgl major singapore predictions and how they're going.",
       description: "isma (@ismajrz). apps, bots and websites. studying dam.",
       skip: "skip to content",
       photoAlt: "avatar of isma",
@@ -144,10 +150,10 @@
     var dict = STR[lang] || STR.es;
     var page = document.body.getAttribute("data-page");
     document.documentElement.lang = lang;
-    document.title = page === "404" ? dict.title404 : dict.title;
+    document.title = page === "404" ? dict.title404 : page === "pickem" ? dict.titlePickem : dict.title;
 
     var desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute("content", page === "404" ? dict.missing : dict.description);
+    if (desc && page !== "pickem") desc.setAttribute("content", page === "404" ? dict.missing : dict.description);
 
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       var value = dict[el.getAttribute("data-i18n")];
