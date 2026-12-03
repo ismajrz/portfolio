@@ -10,57 +10,75 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%233fb950'/%3E%3Cpath d='M10 16.5l4 4 8-9' stroke='%230b0b0d' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="/pickem/pickem.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="/pickem/pickem.css?v=6">
 </head>
 <body>
   <div class="wrap">
-    <header>
-      <p class="kicker" id="pk-event">pgl major singapore 2026</p>
-      <h1>mi pick'em</h1>
+    <header class="hero">
+      <div class="hero-l">
+        <p class="kicker" id="pk-event">pgl major singapore 2026</p>
+        <h1 id="pk-headline">mi pick'em</h1>
+        <ol class="pk-dots" id="pk-dots" aria-hidden="true"></ol>
+        <p id="pk-summary" class="counts"></p>
+        <p id="pk-updated" class="meta"></p>
+      </div>
+      <div class="hero-r">
+        <div class="gauge">
+          <div id="pk-coin"></div>
+          <p class="g-k">moneda</p>
+          <p class="g-s" id="pk-coin-odds"></p>
+        </div>
+        <div class="mini">
+          <p class="mini-v" id="pk-exp">–</p>
+          <p class="g-k">aciertos de media</p>
+        </div>
+      </div>
     </header>
 
-    <main>
-      <section class="pk-score" aria-live="polite">
-        <p id="pk-headline" class="pk-headline"></p>
-        <ol class="pk-dots" id="pk-dots" aria-hidden="true"></ol>
-        <p id="pk-summary" class="pk-line"></p>
-        <p id="pk-updated" class="pk-meta"></p>
-      </section>
+    <section class="panel">
+      <h2>¿cuántos aciertos sacarás?</h2>
+      <ol class="hist" id="pk-hist"></ol>
+    </section>
 
-      <section>
-        <h2 data-pk="nextTitle">próximos partidos</h2>
-        <ul class="pk-next" id="pk-next"></ul>
-      </section>
+    <section>
+      <h2>próximos partidos</h2>
+      <ul class="vs-grid" id="pk-next"></ul>
+    </section>
 
-      <section>
-        <h2>3-0</h2>
-        <p class="pk-help" data-pk="help30"></p>
-        <ul class="pk-list" id="pk-threeZero"></ul>
-      </section>
+    <section>
+      <h2>mis picks</h2>
+      <ul class="pc-grid" id="pk-picks"></ul>
+    </section>
 
-      <section>
-        <h2>3-1 · 3-2</h2>
-        <p class="pk-help" data-pk="helpAdv"></p>
-        <ul class="pk-list" id="pk-advance"></ul>
-      </section>
+    <section>
+      <h2>bracket</h2>
+      <div class="bracket-scroll">
+        <div class="bracket" id="pk-bracket"></div>
+      </div>
+    </section>
 
-      <section>
-        <h2>0-3</h2>
-        <p class="pk-help" data-pk="help03"></p>
-        <ul class="pk-list" id="pk-zeroThree"></ul>
-      </section>
+    <section>
+      <h2>cómo acabará cada equipo</h2>
+      <ul class="legend">
+        <li><i class="lg s30"></i>3-0</li>
+        <li><i class="lg sadv"></i>3-1 / 3-2</li>
+        <li><i class="lg sout"></i>1-3 / 2-3</li>
+        <li><i class="lg s03"></i>0-3</li>
+      </ul>
+      <div class="table-scroll">
+        <table class="teams">
+          <thead>
+            <tr><th>equipo</th><th>racha</th><th>final más probable</th><th>pasa</th></tr>
+          </thead>
+          <tbody id="pk-teams"></tbody>
+        </table>
+      </div>
+    </section>
 
-      <section>
-        <details class="pk-all">
-          <summary data-pk="allMatches">ver todos los resultados</summary>
-          <div id="pk-rounds"></div>
-        </details>
-      </section>
-
-      <p class="pk-meta pk-source"><a href="https://www.hltv.org/events/8302/pgl-major-singapore-2026" target="_blank" rel="noopener" data-pk="source">resultados de hltv ↗</a></p>
-    </main>
+    <p class="note">probabilidades estimadas, no son cuotas reales: ranking hltv + forma en el major, 20.000 simulaciones del suizo</p>
+    <p class="meta source"><a href="https://www.hltv.org/events/8302/pgl-major-singapore-2026" target="_blank" rel="noopener">resultados de hltv ↗</a></p>
   </div>
-  <script src="/pickem/pickem.js"></script>
+  <script src="/pickem/pickem.js?v=6"></script>
 </body>
 </html>

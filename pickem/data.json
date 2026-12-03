@@ -4,34 +4,185 @@
   "source": "https://www.hltv.org/events/8302/pgl-major-singapore-2026",
   "updated": "2026-12-03T18:55:00+01:00",
   "picks": {
-    "threeZero": ["MOUZ", "FURIA"],
-    "advance": ["Spirit", "FUT", "Aurora", "G2", "Vitality", "Falcons"],
-    "zeroThree": ["100 Thieves", "Astralis"]
+    "threeZero": [
+      "MOUZ",
+      "FURIA"
+    ],
+    "advance": [
+      "Spirit",
+      "FUT",
+      "Aurora",
+      "G2",
+      "Vitality",
+      "Falcons"
+    ],
+    "zeroThree": [
+      "100 Thieves",
+      "Astralis"
+    ]
+  },
+  "ranks": {
+    "FURIA": 1,
+    "MOUZ": 2,
+    "Spirit": 3,
+    "Vitality": 4,
+    "Falcons": 5,
+    "Aurora": 6,
+    "BETBOOM": 7,
+    "Natus Vincere": 8,
+    "Nemiga": 10,
+    "FUT": 11,
+    "G2": 12,
+    "Legacy": 14,
+    "1win": 15,
+    "Ninjas in Pyjamas": 18,
+    "Astralis": 21,
+    "100 Thieves": 24
   },
   "matches": [
-    { "round": 1, "a": "Falcons", "b": "100 Thieves", "score": "2-1" },
-    { "round": 1, "a": "BETBOOM", "b": "Nemiga", "score": "1-2" },
-    { "round": 1, "a": "MOUZ", "b": "FUT", "score": "0-2" },
-    { "round": 1, "a": "Spirit", "b": "Astralis", "score": "2-0" },
-    { "round": 1, "a": "Legacy", "b": "Natus Vincere", "score": "0-2" },
-    { "round": 1, "a": "Vitality", "b": "G2", "score": "1-2" },
-    { "round": 1, "a": "Aurora", "b": "1win", "score": "0-2" },
-    { "round": 1, "a": "FURIA", "b": "Ninjas in Pyjamas", "score": "2-0" },
-    { "round": 2, "a": "Spirit", "b": "Nemiga", "score": "2-0" },
-    { "round": 2, "a": "MOUZ", "b": "100 Thieves", "score": "2-1" },
-    { "round": 2, "a": "FUT", "b": "G2", "score": "2-0" },
-    { "round": 2, "a": "BETBOOM", "b": "Legacy", "score": "1-2" },
-    { "round": 2, "a": "Falcons", "b": "1win", "score": "0-2" },
-    { "round": 2, "a": "Vitality", "b": "Astralis", "score": "2-0" },
-    { "round": 2, "a": "FURIA", "b": "Natus Vincere", "score": "2-1" },
-    { "round": 2, "a": "Aurora", "b": "Ninjas in Pyjamas", "score": "1-2" },
-    { "round": 3, "a": "FUT", "b": "Spirit" },
-    { "round": 3, "a": "FURIA", "b": "1win" },
-    { "round": 3, "a": "MOUZ", "b": "Nemiga" },
-    { "round": 3, "a": "G2", "b": "Legacy" },
-    { "round": 3, "a": "Natus Vincere", "b": "Vitality" },
-    { "round": 3, "a": "Falcons", "b": "Ninjas in Pyjamas" },
-    { "round": 3, "a": "Astralis", "b": "BETBOOM" },
-    { "round": 3, "a": "Aurora", "b": "100 Thieves" }
+    {
+      "round": 1,
+      "a": "Falcons",
+      "b": "100 Thieves",
+      "score": "2-1"
+    },
+    {
+      "round": 1,
+      "a": "BETBOOM",
+      "b": "Nemiga",
+      "score": "1-2"
+    },
+    {
+      "round": 1,
+      "a": "MOUZ",
+      "b": "FUT",
+      "score": "0-2"
+    },
+    {
+      "round": 1,
+      "a": "Spirit",
+      "b": "Astralis",
+      "score": "2-0"
+    },
+    {
+      "round": 1,
+      "a": "Legacy",
+      "b": "Natus Vincere",
+      "score": "0-2"
+    },
+    {
+      "round": 1,
+      "a": "Vitality",
+      "b": "G2",
+      "score": "1-2"
+    },
+    {
+      "round": 1,
+      "a": "Aurora",
+      "b": "1win",
+      "score": "0-2"
+    },
+    {
+      "round": 1,
+      "a": "FURIA",
+      "b": "Ninjas in Pyjamas",
+      "score": "2-0"
+    },
+    {
+      "round": 2,
+      "a": "Spirit",
+      "b": "Nemiga",
+      "score": "2-0"
+    },
+    {
+      "round": 2,
+      "a": "MOUZ",
+      "b": "100 Thieves",
+      "score": "2-1"
+    },
+    {
+      "round": 2,
+      "a": "FUT",
+      "b": "G2",
+      "score": "2-0"
+    },
+    {
+      "round": 2,
+      "a": "BETBOOM",
+      "b": "Legacy",
+      "score": "1-2"
+    },
+    {
+      "round": 2,
+      "a": "Falcons",
+      "b": "1win",
+      "score": "0-2"
+    },
+    {
+      "round": 2,
+      "a": "Vitality",
+      "b": "Astralis",
+      "score": "2-0"
+    },
+    {
+      "round": 2,
+      "a": "FURIA",
+      "b": "Natus Vincere",
+      "score": "2-1"
+    },
+    {
+      "round": 2,
+      "a": "Aurora",
+      "b": "Ninjas in Pyjamas",
+      "score": "1-2"
+    },
+    {
+      "round": 3,
+      "a": "FUT",
+      "b": "Spirit",
+      "time": "2026-12-04T09:00:00Z"
+    },
+    {
+      "round": 3,
+      "a": "FURIA",
+      "b": "1win",
+      "time": "2026-12-04T11:30:00Z"
+    },
+    {
+      "round": 3,
+      "a": "MOUZ",
+      "b": "Nemiga",
+      "time": "2026-12-04T04:00:00Z"
+    },
+    {
+      "round": 3,
+      "a": "G2",
+      "b": "Legacy",
+      "time": "2026-12-04T04:00:00Z"
+    },
+    {
+      "round": 3,
+      "a": "Natus Vincere",
+      "b": "Vitality",
+      "time": "2026-12-04T06:30:00Z"
+    },
+    {
+      "round": 3,
+      "a": "Falcons",
+      "b": "Ninjas in Pyjamas",
+      "time": "2026-12-04T06:30:00Z"
+    },
+    {
+      "round": 3,
+      "a": "Astralis",
+      "b": "BETBOOM",
+      "time": "2026-12-04T09:00:00Z"
+    },
+    {
+      "round": 3,
+      "a": "Aurora",
+      "b": "100 Thieves",
+      "time": "2026-12-04T11:30:00Z"
+    }
   ]
 }
