@@ -2,7 +2,7 @@
   "event": "PGL Major Singapore 2026",
   "stage": "Fase III",
   "source": "https://www.hltv.org/events/8302/pgl-major-singapore-2026",
-  "updated": "2026-12-03T18:55:00+01:00",
+  "updated": "2026-12-04T09:05:00+01:00",
   "picks": {
     "threeZero": [
       "MOUZ",
@@ -152,13 +152,13 @@
       "round": 3,
       "a": "MOUZ",
       "b": "Nemiga",
-      "time": "2026-12-04T04:00:00Z"
+      "score": "2-1"
     },
     {
       "round": 3,
       "a": "G2",
       "b": "Legacy",
-      "time": "2026-12-04T04:00:00Z"
+      "score": "2-1"
     },
     {
       "round": 3,
